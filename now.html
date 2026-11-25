@@ -7,22 +7,22 @@
 	<title>Na čem dělám v říjnu 2026 — Adam Marčan</title>
 	<meta name="description" content="Na čem Adam Marčan pracuje v říjnu 2026.">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#f5f0e0">
+	<meta name="theme-color" content="#f1ecdb">
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;700;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 
 	<style>
 		:root {
-			--bg: #f5f0e0;
+			--bg: #f1ecdb;
 			--ink: #333;
 			--muted: rgba(51, 51, 51, .68);
 			--line: rgba(51, 51, 51, .24);
 			--accent: #c13c2e;
 			--ease: cubic-bezier(.2, .7, .2, 1);
 			--text: Newsreader, Georgia, serif;
-			--display: "Sofia Sans Extra Condensed", system-ui, sans-serif;
+			--display: "Suez One", Georgia, serif;
 		}
 		* { margin: 0; padding: 0; box-sizing: border-box; }
 		html { background: var(--bg); -webkit-text-size-adjust: 100%; }
@@ -31,8 +31,8 @@
 			/* papírový blok: tečky + jemné zrno + lehké mramorování */
 			background-image:
 				radial-gradient(circle, rgba(51, 51, 51, .09) 1.7px, transparent 2.1px),
-				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32  0 0 0 0 .25  0 0 0 0 .14  .1 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .005' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .15  .2 0 0 0 -.075'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .27  0 0 0 0 .22  .1 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+				url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .005' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44  0 0 0 0 .39  0 0 0 0 .31  .2 0 0 0 -.075'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 			background-size: 42px 42px, 260px 260px, 900px 900px;
 			min-height: 100vh;
 			color: var(--ink);
@@ -40,20 +40,21 @@
 			font-size: 16px;
 			line-height: 1.5;
 			-webkit-font-smoothing: antialiased;
+			font-synthesis: none;
 		}
 		a { color: inherit; text-decoration: none; }
 		.page { max-width: 1120px; margin: 0 auto; padding: 64px 40px 96px; }
 		.wrap { max-width: 860px; }
 
-		h1 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(50px, 7vw, 100px); letter-spacing: -.005em; line-height: .92; margin-bottom: 44px; }
+		h1 { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 5.6vw, 80px); letter-spacing: -.005em; line-height: 1.05; margin-bottom: 44px; }
 
-		h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(38px, 4.8vw, 64px); letter-spacing: 0; line-height: .95; margin: 72px 0 24px; }
+		h2 { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 3.8vw, 50px); letter-spacing: 0; line-height: 1.05; margin: 72px 0 24px; }
 
 		ul { list-style: none; }
 		ul::before { content: ""; display: block; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 16' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C 90 4, 180 11, 290 7 S 480 10, 610 6 S 800 10, 900 7 S 975 9, 997 6' fill='none' stroke='%23333' stroke-width='3.2' stroke-opacity='.9' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 		li {
 			padding: 22px 8px 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 16' preserveAspectRatio='none'%3E%3Cpath d='M4 9 C 120 6, 260 11, 400 8 S 640 11, 780 8 S 940 10, 996 7' fill='none' stroke='%23333' stroke-width='2.2' stroke-opacity='.38' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 10px no-repeat;
-			font-family: var(--display); font-size: clamp(26px, 2.8vw, 36px); line-height: 1.2; font-weight: 800; letter-spacing: 0;
+			font-family: var(--display); font-size: clamp(21px, 2.2vw, 29px); line-height: 1.25; font-weight: 800; letter-spacing: 0;
 			transition: background .3s, padding .3s var(--ease);
 		}
 		li:nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 16' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C 140 10, 250 5, 420 8 S 650 6, 800 9 S 950 7, 998 9' fill='none' stroke='%23333' stroke-width='2.2' stroke-opacity='.38' stroke-linecap='round'/%3E%3C/svg%3E"); }
@@ -63,7 +64,7 @@
 		.back {
 			display: inline-flex; align-items: center; gap: 10px; margin-top: 48px;
 			background: var(--accent); color: #fff; border-radius: 4px; padding: 18px 26px;
-			font-family: var(--display); font-style: normal; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: 15px;
+			font-family: var(--display); font-style: normal; font-weight: 800; letter-spacing: .01em; font-size: 15px;
 			transition: background .25s;
 		}
 		.back span { display: inline-block; font-style: normal; transition: transform .3s var(--ease); }
