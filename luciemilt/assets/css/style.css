@@ -237,6 +237,8 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 .footer__links a { text-decoration: none; border-bottom: 1px solid rgba(203, 221, 237, .35); }
 .footer__links a:hover { border-bottom-color: currentColor; }
 .footer__meta { margin-top: 3rem; font-size: .8rem; opacity: .65; }
+.footer__ico { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.footer__ico:hover { text-decoration-style: solid; }
 @media (max-width: 759px) {
   .footer__grid { justify-items: center; text-align: center; }
   .footer__links { flex-direction: column; align-items: center; gap: .9rem; }

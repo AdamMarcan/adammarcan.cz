@@ -94,3 +94,6 @@ document.querySelectorAll('form[data-contact]').forEach(form => {
     }
   });
 });
+
+// Rok v patičce se aktualizuje sám
+document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
