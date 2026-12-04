@@ -1,0 +1,396 @@
+/* lucie miltová — interiérový design
+   Barvy dle podkladů (hodnoty odečtené z dodaného logotypu):
+   - světle modrá  NCS S 1015-R80B  → primární pozadí
+   - wine red      RAL 3005         → písmo + „bubliny“
+   - béžová        RAL 1013         → doplňkové plochy                */
+
+:root {
+  --wine: #570a0c;
+  --blue: #cbdded;
+  --beige: #f5ecd5;
+  --line: rgba(87, 10, 12, .22);
+  --draw: rgba(87, 10, 12, .62);   /* výkresové čáry */
+  --font: "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  --wrap: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: clamp(18px, .55vw + 15px, 22px);
+  line-height: 1.55;
+  color: var(--wine);
+  background: var(--blue);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--wine); color: var(--blue); }
+
+h1, h2, h3 { font-weight: 400; margin: 0; }
+p { margin: 0 0 1em; max-width: 34em; text-wrap: pretty; }
+
+/* Velké nadpisy — typografie místo boxů */
+.display {
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  max-width: 14em;
+}
+h1.display { font-size: clamp(3rem, 7.4vw, 7rem); letter-spacing: -0.035em; line-height: .98; max-width: 9em; }
+h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-height: 1.2; }
+
+.lead { font-size: clamp(1.2rem, 1.25vw + .6rem, 1.6rem); line-height: 1.4; letter-spacing: -0.01em; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--wine); color: var(--blue); padding: .6em 1em; z-index: 100;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+/* --nav-w = šířka jedné položky menu = jeden „metr“ pravítka.
+   Velké dílky pravítka tak vycházejí přesně pod středy položek. */
+.site-header { --nav-w: 132px; position: sticky; top: 0; z-index: 50; }
+.site-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--blue) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+/* po odrolování: linka jako svinovací metr; --ruler-x (střed 1. položky) nastavuje main.js */
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--draw) 0 1px, transparent 1px) var(--ruler-x, 0) 100% / var(--nav-w) 12px repeat-x,
+    linear-gradient(90deg, var(--draw) 0 1px, transparent 1px) var(--ruler-x, 0) 100% / calc(var(--nav-w) / 2) 7px repeat-x,
+    linear-gradient(90deg, var(--draw) 0 1px, transparent 1px) var(--ruler-x, 0) 100% / calc(var(--nav-w) / 10) 4px repeat-x,
+    linear-gradient(var(--draw), var(--draw)) 0 100% / 100% 1px no-repeat;
+  opacity: 0; transition: opacity .35s;
+}
+.site-header.is-scrolled::after { opacity: 1; }
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 88px;
+}
+.brand { display: block; width: clamp(160px, 17vw, 210px); }
+.brand img { width: 100%; height: auto; }
+
+.nav ul { list-style: none; display: flex; margin: 0 calc(var(--nav-w) * -.22) 0 0; padding: 0; }
+.nav li { width: var(--nav-w); text-align: center; }
+.nav a {
+  text-decoration: none; font-size: 1.05rem;
+  padding: .25em 0; border-bottom: 1.5px solid transparent; transition: border-color .2s;
+}
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: currentColor; }
+
+/* mobil: logo nahoře, pod ním vždy viditelné menu přes celou šířku (3 stejné sloupce) */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 140px; }
+  .site-header { --nav-w: calc((100vw - 2 * var(--gutter)) / 3); }
+  .site-header .wrap { flex-wrap: wrap; justify-content: center; min-height: 0; padding-top: 10px; padding-bottom: 12px; }
+  .brand { width: 164px; margin-bottom: 6px; }
+  .nav { width: 100%; }
+  .site-header::after { height: 8px; background-size: var(--nav-w) 8px, calc(var(--nav-w) / 2) 5px, calc(var(--nav-w) / 10) 3px, 100% 1px; }
+  .nav ul { margin: 0; }
+  .nav a { display: inline-block; font-size: .86rem; letter-spacing: .04em; padding: .6em 0 .55em; }
+}
+
+/* ---------- Štítek sekce s malou „bublinou“ ---------- */
+.label {
+  display: flex; align-items: center; gap: .85em;
+  font-size: 1rem; letter-spacing: .01em;
+  margin-bottom: clamp(1.6rem, 3vw, 2.6rem);
+}
+.num {
+  display: inline-grid; place-items: center;
+  width: 2.5em; height: 2.5em;
+  background: var(--wine); color: var(--blue);
+  border-radius: 50% 50% 50% 0;  /* bublina s „ocáskem“ vlevo dole */
+  font-size: .9em; letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.section--beige .num { color: var(--beige); }
+
+/* ---------- Sekce ---------- */
+.section { padding: clamp(4.5rem, 10vw, 9rem) 0; }
+.section + .section:not(.section--beige) { padding-top: 0; }
+.section--beige { background: var(--beige); }
+
+.story { display: grid; gap: 2rem; }
+.story__body { max-width: 34em; }
+@media (min-width: 900px) { .story__body { padding-top: .6em; } }
+.story__body .btn, .story__body .link { margin-top: .8rem; }
+
+@media (min-width: 900px) {
+  .story { grid-template-columns: 7fr 5fr; gap: 0 clamp(3rem, 6vw, 6rem); align-items: start; }
+  .story .label { grid-column: 1 / -1; }
+  .story__body p:last-of-type { margin-bottom: 0; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(4.5rem, 9vw, 8rem); }
+.hero__grid { display: grid; gap: 3rem; align-items: end; }
+.hero__photo {
+  margin: 0;
+  border-radius: 999px 999px 999px 0; /* bublina */
+  overflow: hidden; aspect-ratio: 4 / 5; background: var(--beige);
+  max-width: 520px;
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero .lead { margin: clamp(1.6rem, 3vw, 2.4rem) 0 2rem; max-width: 24em; }
+
+@media (min-width: 900px) {
+  .hero__grid { grid-template-columns: 1.45fr 1fr; gap: clamp(3rem, 6vw, 6rem); }
+  .hero__photo { justify-self: end; width: 100%; }
+}
+
+/* ---------- Odkazy / tlačítka ---------- */
+.link {
+  display: inline-flex; align-items: center; gap: .6em;
+  text-decoration: none; font-size: 1.05rem;
+  border-bottom: 1.5px solid currentColor; padding-bottom: .15em;
+}
+.link .arrow { transition: transform .2s; }
+.link:hover .arrow { transform: translateX(5px); }
+
+/* hlavní výzva v úvodu: béžové tlačítko (barva kontaktní sekce, kam vede) */
+.cta {
+  display: inline-flex; align-items: center; gap: .7em;
+  padding: .95em 1.7em; border-radius: 999px;
+  background: var(--beige); color: var(--wine);
+  text-decoration: none; font-size: 1.1rem; font-weight: 500;
+  transition: background-color .2s, box-shadow .2s;
+}
+.cta__arrow { transition: transform .25s; -webkit-text-stroke: .045em currentColor; }
+.cta:hover { box-shadow: 0 6px 18px -8px rgba(87, 10, 12, .35); }
+.cta:hover .cta__arrow { transform: translateX(4px); }
+.cta:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+.btn {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: .7em;
+  font: inherit; font-size: 1.05rem; font-weight: 500;
+  background: var(--wine); color: var(--blue);
+  border: 1.5px solid var(--wine);
+  border-radius: 999px; padding: .8em 1.6em;
+  cursor: pointer; text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: transparent; color: var(--wine); }
+.btn .arrow { transition: transform .2s; -webkit-text-stroke: .045em currentColor; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Kontakt / formulář ---------- */
+.contact { display: grid; gap: 3rem; }
+.contact .display { margin-bottom: 1.6rem; }
+@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
+
+.contact__list { list-style: none; margin: 2.2rem 0 0; padding: 0; font-size: clamp(1.2rem, 1.2vw + .6rem, 1.6rem); letter-spacing: -0.01em; line-height: 1.5; }
+.contact__list a { text-decoration: none; border-bottom: 1.5px solid transparent; transition: border-color .2s; }
+.contact__list a:hover { border-bottom-color: currentColor; }
+
+.form { display: grid; gap: 1.4rem; align-content: start; }
+.form .row { display: grid; gap: 1.4rem; }
+@media (min-width: 600px) { .form .row { grid-template-columns: 1fr 1fr; } }
+.field label { display: block; font-size: .85rem; margin-bottom: .2rem; }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: var(--wine);
+  background: transparent;
+  border: 0; border-bottom: 1.5px solid var(--line);
+  border-radius: 0; padding: .45em 0;
+  transition: border-color .2s;
+}
+.field textarea { min-height: 6.5em; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-bottom-color: var(--wine); }
+.field textarea::placeholder { color: rgba(87, 10, 12, .45); }
+.form .consent { font-size: .8rem; opacity: .75; margin: 0; }
+.form__status { font-size: .95rem; margin: 0; min-height: 1.4em; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--wine); color: var(--blue); padding: clamp(3.5rem, 7vw, 5.5rem) 0 2rem; }
+.site-footer .brand { width: clamp(190px, 22vw, 250px); }
+.footer__grid { display: grid; gap: 2.5rem; align-items: end; }
+@media (min-width: 760px) { .footer__grid { grid-template-columns: 1fr auto; } }
+.footer__links { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin: 0; padding: 0; }
+.footer__links a { text-decoration: none; border-bottom: 1px solid rgba(203, 221, 237, .35); }
+.footer__links a:hover { border-bottom-color: currentColor; }
+.footer__meta { margin-top: 3rem; font-size: .8rem; opacity: .65; }
+@media (max-width: 759px) {
+  .footer__grid { justify-items: center; text-align: center; }
+  .footer__links { flex-direction: column; align-items: center; gap: .9rem; }
+  .footer__meta { text-align: center; }
+}
+
+/* ---------- Podstránky ---------- */
+.page-intro { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 7vw, 6rem); }
+.page-intro h1.display { font-size: clamp(2.6rem, 5.6vw, 5.25rem); max-width: 13em; line-height: 1.02; }
+.page-intro__text { margin-top: clamp(2rem, 4vw, 3.2rem); }
+.page-intro__text p:first-child { font-size: clamp(1.2rem, 1.25vw + .6rem, 1.6rem); line-height: 1.4; letter-spacing: -0.01em; max-width: 26em; }
+
+/* Projekty */
+.projects { display: grid; gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 700px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+.project { text-decoration: none; display: block; }
+.project__img {
+  aspect-ratio: 4 / 3; background: var(--beige); overflow: hidden; position: relative;
+  display: grid; place-items: center;
+}
+.project:nth-child(4n+2) .project__img,
+.project:nth-child(4n+3) .project__img { background: color-mix(in srgb, var(--blue) 55%, #fff); }
+.project__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.project:hover .project__img img { transform: scale(1.03); }
+.project h3 { margin: 1.1rem 0 .3rem; }
+.project p { margin: 0; font-size: .9rem; opacity: .75; }
+
+/* Spolupráce — kroky */
+.steps { list-style: none; margin: 0; padding: 0; }
+/* mezi kroky jen tenká linka a na ní drobná kresba k tomu, o čem krok je */
+.step {
+  position: relative;
+  padding: clamp(2.8rem, 4.5vw, 3.8rem) 0 clamp(1.6rem, 3vw, 2.4rem);
+  background: linear-gradient(var(--line), var(--line)) top left / 100% 1px no-repeat;
+}
+.step > div { max-width: 46rem; }
+.step__mark {
+  position: absolute; top: 0; left: 0;
+  transform: translateY(-50%);
+  padding: 0 .8rem 0 0; background: var(--blue); line-height: 0;
+}
+.step__mark svg { width: 34px; height: 34px; fill: none; stroke: var(--draw); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+/* číslo kroku jako tmavá „kapka“ hned u nadpisu (stejná jako štítky na úvodní stránce) */
+.step__head { display: flex; align-items: center; gap: .9rem; margin-bottom: .8em; }
+.step__head .num { flex: none; font-size: 1rem; }
+.step h2 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0; }
+
+/* ---------- Výkresové značky jako oddělovače ---------- */
+.divider {
+  display: flex; align-items: center;
+  color: var(--draw);
+  margin-bottom: clamp(4rem, 9vw, 8rem);
+  min-height: 34px;
+}
+.divider svg { flex: none; display: block; overflow: visible; }
+.divider svg.gap { margin: 0 clamp(10px, 2vw, 22px); }
+.divider svg * { vector-effect: non-scaling-stroke; }
+.divider .ln { flex: 1; height: 1px; background: currentColor; position: relative; }
+/* osa — čerchovaná */
+.divider .ln--axis { background: repeating-linear-gradient(90deg, currentColor 0 22px, transparent 22px 28px, currentColor 28px 31px, transparent 31px 37px); }
+/* zeď — dvojitá čára */
+.divider--wall { align-items: flex-start; }
+/* dveře se otevírají dolů (do místnosti pod zdí) */
+.divider--wall svg { transform: scaleY(-1); }
+.divider .ln--wall { height: 11.5px; background: none; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+/* kóta — text nad čarou */
+.divider .dim {
+  position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
+  font-size: .85rem; letter-spacing: .06em; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.divider text { font-family: var(--font); font-size: 11px; letter-spacing: .04em; fill: currentColor; stroke: none; }
+.hero + .section { padding-top: 0; }
+
+.cta-band .display { margin-bottom: 1.4rem; }
+.cta-band p { margin-bottom: 2rem; }
+
+/* ---------- Animace ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Kresba u kontaktu — křeslo, lampa, květina */
+.sketch { display: block; width: 100%; max-width: 340px; height: auto; margin-top: clamp(2.5rem, 5vw, 4rem); color: var(--draw); overflow: visible; }
+.sketch * { vector-effect: non-scaling-stroke; }
+
+/* ---------- Detail projektu ---------- */
+.back { display: inline-block; text-decoration: none; font-size: .95rem; margin-bottom: clamp(2rem, 4vw, 3rem); opacity: .8; }
+.back:hover { opacity: 1; text-decoration: underline; text-underline-offset: .2em; }
+.project-hero h1.display { max-width: none; font-size: clamp(3rem, 8vw, 7.5rem); }
+.project-hero .lead { margin: clamp(1.4rem, 3vw, 2.2rem) 0 0; max-width: 26em; }
+
+.project-meta {
+  display: grid; gap: 1.4rem 2rem; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.6rem 0 0;
+  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.project-meta dt { font-size: .8rem; letter-spacing: .04em; opacity: .7; margin-bottom: .25rem; }
+.project-meta dd { margin: 0; font-size: 1rem; line-height: 1.4; }
+
+/* zástupné fotky — nahradit <img src="..."> skutečnou fotkou */
+.ph {
+  position: relative; margin: 0; background: var(--beige);
+  aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
+}
+.ph--wide { aspect-ratio: 16 / 9; }
+.ph--tall { aspect-ratio: 3 / 4; }
+.ph > img { width: 56px; opacity: .4; }
+.ph > img[src$=".jpg"], .ph > img[src$=".webp"] { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; }
+.ph figcaption { position: absolute; left: 1rem; bottom: .8rem; font-size: .8rem; opacity: .6; }
+
+.gallery { display: grid; gap: clamp(1rem, 2.5vw, 2rem); align-items: end; }
+@media (min-width: 700px) {
+  .gallery { grid-template-columns: 1.4fr 1fr; }
+  .gallery--three { grid-template-columns: repeat(3, 1fr); align-items: start; }
+}
+.gallery .ph:nth-child(even) { background: color-mix(in srgb, var(--blue) 55%, #fff); }
+
+.quote { margin: 0; max-width: 30em; }
+.quote p { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.2; letter-spacing: -0.025em; max-width: none; }
+.quote__by { font-size: .95rem; opacity: .75; }
+
+.project-nav {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 7rem);
+}
+
+/* zástupné obrázky (znak) – po nahrání fotky v administraci se nahradí skutečnou fotkou */
+.project__img > img[src$=".svg"] { position: static; width: 64px; height: auto; opacity: .45; transform: none; }
+.ph:has(> img:not([src$=".svg"])) figcaption { display: none; }
+.ph > img:not([src$=".svg"]) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; }
+
+/* ---------- kontaktní formulář: chyby a stav odeslání ---------- */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.field__error { margin: .35rem 0 0; font-size: .8rem; color: #b3261e; }
+.field.has-error input, .field.has-error textarea { border-bottom-color: #b3261e; }
+.form__status.is-ok { color: var(--wine); }
+.form__status.is-err { color: #b3261e; }
+.form button:disabled { opacity: .55; cursor: progress; }
+
+/* ---------- kurzor: poloprůhledná vínová tečka (jen pro myš) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  html, body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23570a0c' fill-opacity='.5'/%3E%3C/svg%3E") 10 10, auto;
+  }
+  /* nad odkazy a tlačítky větší tečka, ať je jasné, že jde kliknout */
+  a, button, label, select, summary, [role="button"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23570a0c' fill-opacity='.3'/%3E%3C/svg%3E") 16 16, pointer;
+  }
+  input, textarea { cursor: text; }
+}
+/* nad stoupající bublinou: zaměřovač (přepíná bubbles.js třídou na <html>) */
+html.bubble-aim, html.bubble-aim * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='%23570a0c' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v8M16 23v8M1 16h8M23 16h8'/%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23570a0c' stroke='none'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
