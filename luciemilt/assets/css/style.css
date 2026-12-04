@@ -64,7 +64,7 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 
 .skip {
   position: absolute; left: -999px; top: 0;
-  background: var(--wine); color: var(--blue); padding: .6em 1em; z-index: 100;
+  background: var(--wine); color: #fff; padding: .6em 1em; z-index: 100;
 }
 .skip:focus { left: 1rem; top: 1rem; }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
@@ -107,10 +107,10 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 
 /* mobil: logo nahoře, pod ním vždy viditelné menu přes celou šířku (3 stejné sloupce) */
 @media (max-width: 760px) {
-  html { scroll-padding-top: 140px; }
+  html { scroll-padding-top: 150px; }
   .site-header { --nav-w: calc((100vw - 2 * var(--gutter)) / 3); }
-  .site-header .wrap { flex-wrap: wrap; justify-content: center; min-height: 0; padding-top: 10px; padding-bottom: 12px; }
-  .brand { width: 164px; margin-bottom: 6px; }
+  .site-header .wrap { flex-wrap: wrap; justify-content: center; min-height: 0; padding-top: 22px; padding-bottom: 8px; }
+  .brand { width: 164px; margin-bottom: 18px; }
   .nav { width: 100%; }
   .site-header::after { height: 8px; background-size: var(--nav-w) 8px, calc(var(--nav-w) / 2) 5px, calc(var(--nav-w) / 10) 3px, 100% 1px; }
   .nav ul { margin: 0; }
@@ -126,7 +126,7 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 .num {
   display: inline-grid; place-items: center;
   width: 2.5em; height: 2.5em;
-  background: var(--wine); color: var(--blue);
+  background: var(--wine); color: #fff;
   border-radius: 50% 50% 50% 0;  /* bublina s „ocáskem“ vlevo dole */
   font-size: .9em; letter-spacing: .02em;
   font-variant-numeric: tabular-nums;
@@ -192,7 +192,7 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
   justify-self: start;
   display: inline-flex; align-items: center; gap: .7em;
   font: inherit; font-size: 1.05rem; font-weight: 500;
-  background: var(--wine); color: var(--blue);
+  background: var(--wine); color: #fff;
   border: 1.5px solid var(--wine);
   border-radius: 999px; padding: .8em 1.6em;
   cursor: pointer; text-decoration: none;
@@ -393,4 +393,9 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 /* nad stoupající bublinou: zaměřovač (přepíná bubbles.js třídou na <html>) */
 html.bubble-aim, html.bubble-aim * {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke='%23570a0c' stroke-width='1.5'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cpath d='M16 1v8M16 23v8M1 16h8M23 16h8'/%3E%3Ccircle cx='16' cy='16' r='1.2' fill='%23570a0c' stroke='none'/%3E%3C/svg%3E") 16 16, crosshair !important;
+}
+
+/* mobil: menší odstup obsahu pod hlavičkou (musí být až po .hero/.page-intro) */
+@media (max-width: 760px) {
+  .hero, .page-intro { padding-top: 2.25rem; }
 }
