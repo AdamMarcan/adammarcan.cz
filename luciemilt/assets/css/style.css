@@ -175,32 +175,26 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 .link .arrow { transition: transform .2s; }
 .link:hover .arrow { transform: translateX(5px); }
 
-/* hlavní výzva v úvodu: béžové tlačítko (barva kontaktní sekce, kam vede) */
-.cta {
+/* tlačítka: hlavní výzva v úvodu (.cta, béžová = barva kontaktní sekce) a odeslání formuláře (.btn, vínová).
+   Společné chování: po najetí se nadzvednou, dostanou stín a šipka popojede; při kliknutí dosednou. */
+.cta, .btn {
   display: inline-flex; align-items: center; gap: .7em;
-  padding: .95em 1.7em; border-radius: 999px;
-  background: var(--beige); color: var(--wine);
-  text-decoration: none; font-size: 1.1rem; font-weight: 500;
-  transition: background-color .2s, box-shadow .2s;
+  border-radius: 999px; text-decoration: none; font-weight: 500;
+  transition: transform .2s, box-shadow .2s;
 }
-.cta__arrow { transition: transform .25s; -webkit-text-stroke: .045em currentColor; }
-.cta:hover { box-shadow: 0 6px 18px -8px rgba(87, 10, 12, .35); }
-.cta:hover .cta__arrow { transform: translateX(4px); }
-.cta:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-
+.cta { padding: .95em 1.7em; background: var(--beige); color: var(--wine); font-size: 1.1rem; }
 .btn {
   justify-self: start;
-  display: inline-flex; align-items: center; gap: .7em;
   font: inherit; font-size: 1.05rem; font-weight: 500;
   background: var(--wine); color: #fff;
-  border: 1.5px solid var(--wine);
-  border-radius: 999px; padding: .8em 1.6em;
-  cursor: pointer; text-decoration: none;
-  transition: background .2s, color .2s;
+  border: 0; padding: .8em 1.6em; cursor: pointer;
 }
-.btn:hover { background: transparent; color: var(--wine); }
-.btn .arrow { transition: transform .2s; -webkit-text-stroke: .045em currentColor; }
-.btn:hover .arrow { transform: translateX(4px); }
+.cta__arrow, .btn .arrow { transition: transform .2s; -webkit-text-stroke: .045em currentColor; }
+.cta:hover, .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px -8px rgba(87, 10, 12, .4); }
+.cta:hover .cta__arrow, .btn:hover:not(:disabled) .arrow { transform: translateX(4px); }
+.cta:active, .btn:active:not(:disabled) { transform: none; box-shadow: 0 3px 8px -4px rgba(87, 10, 12, .35); }
+.cta:focus-visible, .btn:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.btn:disabled { opacity: .6; cursor: wait; }
 
 /* ---------- Kontakt / formulář ---------- */
 .contact { display: grid; gap: 3rem; }
