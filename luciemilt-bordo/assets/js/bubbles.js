@@ -25,7 +25,7 @@
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
-  const VANILLA = '87,10,12'; // varianta: bordó (--wine #570a0c)
+  const VANILLA = '87,10,12'; // béžová/vanilková z tlačítka (--beige #f5ecd5)
 
   let W = 0, H = 0, dpr = 1;
   const resize = () => {
@@ -143,18 +143,18 @@
     ctx.scale(sx, sy);
     // tělo — skoro průhledné, k okraji světlejší
     const g = ctx.createRadialGradient(-b.r * .25, -b.r * .3, b.r * .1, 0, 0, b.r);
-    g.addColorStop(0, `rgba(${VANILLA},0.024)`);
-    g.addColorStop(.75, `rgba(${VANILLA},0.064)`);
-    g.addColorStop(1, `rgba(${VANILLA},0.2)`);
+    g.addColorStop(0, `rgba(${VANILLA},0.008)`);
+    g.addColorStop(.75, `rgba(${VANILLA},0.02)`);
+    g.addColorStop(1, `rgba(${VANILLA},0.065)`);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
     // obrys
     ctx.lineWidth = Math.max(.8, b.r / 18);
-    ctx.strokeStyle = `rgba(${VANILLA},0.36)`;
+    ctx.strokeStyle = `rgba(${VANILLA},0.14)`;
     ctx.stroke();
     // jemný stín spodní hrany (vínový nádech, aby byly vidět i na béžové)
     ctx.beginPath(); ctx.arc(0, 0, b.r, Math.PI * .15, Math.PI * .85);
-    ctx.strokeStyle = 'rgba(87,10,12,0.14)';
+    ctx.strokeStyle = 'rgba(87,10,12,0.06)';
     ctx.stroke();
     // odlesk
     if (b.r > 4) {
@@ -173,13 +173,13 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * (1 + ease * .7), 0, Math.PI * 2);
       ctx.lineWidth = Math.max(.6, p.r / 20) * (1 - ease);
-      ctx.strokeStyle = `rgba(${VANILLA},${.34 * (1 - ease)})`;
+      ctx.strokeStyle = `rgba(${VANILLA},${.16 * (1 - ease)})`;
       ctx.setLineDash([p.r * .5, p.r * .35]);   // rozpadající se blanka
       ctx.stroke();
       ctx.setLineDash([]);
     }
     const fade = Math.max(0, 1 - p.t / .55);
-    ctx.fillStyle = `rgba(${VANILLA},${.38 * fade})`;
+    ctx.fillStyle = `rgba(${VANILLA},${.17 * fade})`;
     for (const d of p.drops) {
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (0.5 + fade * .5), 0, Math.PI * 2); ctx.fill();
     }
