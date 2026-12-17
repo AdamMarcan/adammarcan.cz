@@ -13,6 +13,8 @@
     minR: 2.5,          // nejmenší poloměr (px)
     maxR: 30,           // největší poloměr (px)
     streams: 3,         // počet „pramínků“ drobných bublinek z jednoho místa
+    speed: .72,         // rychlost pohybu bublin (1 = původní; .72 ≈ 2× o 15 % pomaleji)
+    hitPad: 5,          // o kolik px kolem bubliny jde ještě trefit
   };
 
   const canvas = document.createElement('canvas');
@@ -23,6 +25,7 @@
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
+  const VANILLA = '245,236,213'; // béžová/vanilková z tlačítka (--beige #f5ecd5)
 
   let W = 0, H = 0, dpr = 1;
   const resize = () => {
@@ -52,7 +55,7 @@
   const hitTest = (x, y) => {
     for (let i = bubbles.length - 1; i >= 0; i--) {
       const b = bubbles[i];
-      if (Math.hypot(x - b.x, y - b.y) <= Math.max(b.r + 3, 9)) return i;
+      if (Math.hypot(x - b.x, y - b.y) <= Math.max(b.r + CONFIG.hitPad, 11)) return i;
     }
     return -1;
   };
@@ -140,14 +143,14 @@
     ctx.scale(sx, sy);
     // tělo — skoro průhledné, k okraji světlejší
     const g = ctx.createRadialGradient(-b.r * .25, -b.r * .3, b.r * .1, 0, 0, b.r);
-    g.addColorStop(0, 'rgba(255,255,255,0.04)');
-    g.addColorStop(.75, 'rgba(255,255,255,0.10)');
-    g.addColorStop(1, 'rgba(255,255,255,0.38)');
+    g.addColorStop(0, `rgba(${VANILLA},0.048)`);
+    g.addColorStop(.75, `rgba(${VANILLA},0.128)`);
+    g.addColorStop(1, `rgba(${VANILLA},0.4)`);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
     // obrys
     ctx.lineWidth = Math.max(.8, b.r / 18);
-    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.strokeStyle = `rgba(${VANILLA},0.72)`;
     ctx.stroke();
     // jemný stín spodní hrany (vínový nádech, aby byly vidět i na béžové)
     ctx.beginPath(); ctx.arc(0, 0, b.r, Math.PI * .15, Math.PI * .85);
@@ -170,13 +173,13 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * (1 + ease * .7), 0, Math.PI * 2);
       ctx.lineWidth = Math.max(.6, p.r / 20) * (1 - ease);
-      ctx.strokeStyle = `rgba(255,255,255,${.8 * (1 - ease)})`;
+      ctx.strokeStyle = `rgba(${VANILLA},${.68 * (1 - ease)})`;
       ctx.setLineDash([p.r * .5, p.r * .35]);   // rozpadající se blanka
       ctx.stroke();
       ctx.setLineDash([]);
     }
     const fade = Math.max(0, 1 - p.t / .55);
-    ctx.fillStyle = `rgba(255,255,255,${.9 * fade})`;
+    ctx.fillStyle = `rgba(${VANILLA},${.76 * fade})`;
     for (const d of p.drops) {
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (0.5 + fade * .5), 0, Math.PI * 2); ctx.fill();
     }
@@ -210,12 +213,13 @@
 
     for (let i = bubbles.length - 1; i >= 0; i--) {
       const b = bubbles[i];
-      b.age += dt;
-      b.vy += (b.vMax - b.vy) * Math.min(1, dt * 1.6);   // plynulé zrychlení na „terminální“ rychlost
-      b.y -= b.vy * dt;
-      b.x0 += b.drift * dt;
+      const mdt = dt * CONFIG.speed;                     // zpomalený čas pro pohyb
+      b.age += mdt;
+      b.vy += (b.vMax - b.vy) * Math.min(1, mdt * 1.6);  // plynulé zrychlení na „terminální“ rychlost
+      b.y -= b.vy * mdt;
+      b.x0 += b.drift * mdt;
       b.x = b.x0 + Math.sin(b.age * b.freq * Math.PI + b.phase) * b.amp;
-      b.wob += dt * (6 + b.r / 4);
+      b.wob += mdt * (6 + b.r / 4);
       if (b.y <= b.popY) { pop(b); bubbles.splice(i, 1); continue; }
       drawBubble(b);
     }

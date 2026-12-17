@@ -83,9 +83,9 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 .site-header::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; pointer-events: none;
   background:
-    linear-gradient(90deg, var(--draw) 0 1px, transparent 1px) var(--ruler-x, 0) 100% / var(--nav-w) 12px repeat-x,
-    linear-gradient(90deg, var(--draw) 0 1px, transparent 1px) var(--ruler-x, 0) 100% / calc(var(--nav-w) / 2) 7px repeat-x,
-    linear-gradient(90deg, var(--draw) 0 1px, transparent 1px) var(--ruler-x, 0) 100% / calc(var(--nav-w) / 10) 4px repeat-x,
+    /* všechny dílky v jedné dlaždici (šířka = jedna položka menu), aby se velké, střední a malé
+       nikdy nerozjely; velký dílek je v dlaždici na 5 %, proto posun o −5 % */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none' stroke='%23570a0c' stroke-opacity='.62' shape-rendering='crispEdges'%3E%3Cg vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M5 0V12M55 5V12M15 8V12M25 8V12M35 8V12M45 8V12M65 8V12M75 8V12M85 8V12M95 8V12'/%3E%3C/g%3E%3C/svg%3E") calc(var(--ruler-x, 0px) - var(--nav-w) * .05) 100% / var(--nav-w) var(--ruler-h, 12px) repeat-x,
     linear-gradient(var(--draw), var(--draw)) 0 100% / 100% 1px no-repeat;
   opacity: 0; transition: opacity .35s;
 }
@@ -101,9 +101,10 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 .nav li { width: var(--nav-w); text-align: center; }
 .nav a {
   text-decoration: none; font-size: 1.05rem;
-  padding: .25em 0; border-bottom: 1.5px solid transparent; transition: border-color .2s;
+  padding: .25em 0; border-bottom: 1px solid transparent; transition: border-color .2s;
 }
-.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: currentColor; }
+/* podtržení tenké a světlé jako kóty ve Spolupráci */
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--line); }
 
 /* mobil: logo nahoře, pod ním vždy viditelné menu přes celou šířku (3 stejné sloupce) */
 @media (max-width: 760px) {
@@ -112,7 +113,7 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
   .site-header .wrap { flex-wrap: wrap; justify-content: center; min-height: 0; padding-top: 22px; padding-bottom: 8px; }
   .brand { width: 164px; margin-bottom: 18px; }
   .nav { width: 100%; }
-  .site-header::after { height: 8px; background-size: var(--nav-w) 8px, calc(var(--nav-w) / 2) 5px, calc(var(--nav-w) / 10) 3px, 100% 1px; }
+  .site-header::after { height: 8px; --ruler-h: 8px; }
   .nav ul { margin: 0; }
   .nav a { display: inline-block; font-size: .86rem; letter-spacing: .04em; padding: .6em 0 .55em; }
 }
@@ -160,6 +161,10 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .hero .lead { margin: clamp(1.6rem, 3vw, 2.4rem) 0 2rem; max-width: 24em; }
+/* nadpis vždy na dva řádky: „Jsem Lucie / a navrhuji interiéry.“ – velikost podle šířky sloupce
+   (druhý řádek je široký ≈ 7,6 em) */
+.hero__text { container-type: inline-size; }
+.hero h1.display { max-width: none; font-size: clamp(2rem, calc(100cqi / 7.9), 7rem); }
 
 @media (min-width: 900px) {
   .hero__grid { grid-template-columns: 1.45fr 1fr; gap: clamp(3rem, 6vw, 6rem); }
@@ -262,19 +267,19 @@ h3 { font-size: clamp(1.25rem, 1.6vw, 1.5rem); letter-spacing: -0.01em; line-hei
 
 /* Spolupráce — kroky */
 .steps { list-style: none; margin: 0; padding: 0; }
-/* mezi kroky jen tenká linka a na ní drobná kresba k tomu, o čem krok je */
+/* mezi kroky jen tenká kóta: čára s přeškrtnutými konci (jako na výkrese) */
 .step {
   position: relative;
   padding: clamp(2.8rem, 4.5vw, 3.8rem) 0 clamp(1.6rem, 3vw, 2.4rem);
-  background: linear-gradient(var(--line), var(--line)) top left / 100% 1px no-repeat;
+}
+.step::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 14px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23570a0c' stroke-opacity='.55' stroke-linecap='round'%3E%3Cpath d='M7 1v12M3 11l8-8'/%3E%3C/svg%3E") left center / 14px 14px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23570a0c' stroke-opacity='.55' stroke-linecap='round'%3E%3Cpath d='M7 1v12M3 11l8-8'/%3E%3C/svg%3E") right center / 14px 14px no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
 }
 .step > div { max-width: 46rem; }
-.step__mark {
-  position: absolute; top: 0; left: 0;
-  transform: translateY(-50%);
-  padding: 0 .8rem 0 0; background: var(--blue); line-height: 0;
-}
-.step__mark svg { width: 34px; height: 34px; fill: none; stroke: var(--draw); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
 /* číslo kroku jako tmavá „kapka“ hned u nadpisu (stejná jako štítky na úvodní stránce) */
 .step__head { display: flex; align-items: center; gap: .9rem; margin-bottom: .8em; }
 .step__head .num { flex: none; font-size: 1rem; }
