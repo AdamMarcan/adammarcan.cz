@@ -143,14 +143,14 @@
     ctx.scale(sx, sy);
     // tělo — skoro průhledné, k okraji světlejší
     const g = ctx.createRadialGradient(-b.r * .25, -b.r * .3, b.r * .1, 0, 0, b.r);
-    g.addColorStop(0, `rgba(${VANILLA},0.048)`);
-    g.addColorStop(.75, `rgba(${VANILLA},0.128)`);
-    g.addColorStop(1, `rgba(${VANILLA},0.4)`);
+    g.addColorStop(0, `rgba(${VANILLA},0.024)`);
+    g.addColorStop(.75, `rgba(${VANILLA},0.064)`);
+    g.addColorStop(1, `rgba(${VANILLA},0.2)`);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
     // obrys
     ctx.lineWidth = Math.max(.8, b.r / 18);
-    ctx.strokeStyle = `rgba(${VANILLA},0.72)`;
+    ctx.strokeStyle = `rgba(${VANILLA},0.36)`;
     ctx.stroke();
     // jemný stín spodní hrany (vínový nádech, aby byly vidět i na béžové)
     ctx.beginPath(); ctx.arc(0, 0, b.r, Math.PI * .15, Math.PI * .85);
@@ -173,13 +173,13 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * (1 + ease * .7), 0, Math.PI * 2);
       ctx.lineWidth = Math.max(.6, p.r / 20) * (1 - ease);
-      ctx.strokeStyle = `rgba(${VANILLA},${.68 * (1 - ease)})`;
+      ctx.strokeStyle = `rgba(${VANILLA},${.34 * (1 - ease)})`;
       ctx.setLineDash([p.r * .5, p.r * .35]);   // rozpadající se blanka
       ctx.stroke();
       ctx.setLineDash([]);
     }
     const fade = Math.max(0, 1 - p.t / .55);
-    ctx.fillStyle = `rgba(${VANILLA},${.76 * fade})`;
+    ctx.fillStyle = `rgba(${VANILLA},${.38 * fade})`;
     for (const d of p.drops) {
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (0.5 + fade * .5), 0, Math.PI * 2); ctx.fill();
     }
